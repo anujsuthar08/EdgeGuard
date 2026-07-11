@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EdgeGuard Presentation</title>
+    <style>
+        /* VS Code Dark Theme Colors */
+        :root {
+            --bg-color: #1e1e1e;
+            --text-color: #d4d4d4;
+            --keyword-color: #569cd6;
+            --string-color: #ce9178;
+            --comment-color: #6a9955;
+            --function-color: #dcdcaa;
+            --variable-color: #9cdcfe;
+            --error-color: #f44747;
+            --border-color: #333333;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'JetBrains Mono', Consolas, monospace;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide-container {
+            width: 80%;
+            max-width: 1200px;
+            height: 70%;
+            position: relative;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            pointer-events: none;
+            border: 1px solid var(--border-color);
+            padding: 40px;
+            box-sizing: border-box;
+            background-color: #252526;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .slide.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Typography and Code Styling */
+        h1, h2 {
+            margin-top: 0;
+            font-weight: 700;
+        }
+
+        h1 { color: var(--keyword-color); font-size: 3em; margin-bottom: 10px; }
+        h2 { color: var(--function-color); font-size: 2em; margin-bottom: 20px; }
+        
+        .comment { color: var(--comment-color); font-style: italic; margin-bottom: 20px; font-size: 1.2em; display: block;}
+        .string { color: var(--string-color); }
+        .keyword { color: var(--keyword-color); }
+        .variable { color: var(--variable-color); }
+        .error { color: var(--error-color); font-weight: bold;}
+
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+            font-size: 1.2em;
+            line-height: 1.8;
+        }
+
+        li::before {
+            content: "> ";
+            color: var(--keyword-color);
+            font-weight: bold;
+        }
+
+        .command-prompt {
+            color: var(--comment-color);
+            font-size: 1.5em;
+            margin-bottom: 30px;
+        }
+
+        /* Terminal Window Header */
+        .terminal-header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 30px;
+            background-color: #333333;
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            box-sizing: border-box;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        .dot.red { background-color: #ff5f56; }
+        .dot.yellow { background-color: #ffbd2e; }
+        .dot.green { background-color: #27c93f; }
+
+        .slide-content {
+            margin-top: 20px;
+        }
+
+        /* Specific Slide Tweaks */
+        .telemetry-box {
+            background-color: #1e1e1e;
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            font-size: 0.9em;
+            margin-top: 20px;
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 20px;
+            width: 100%;
+            text-align: center;
+            color: var(--comment-color);
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slide-container">
+        
+        <!-- SLIDE 1: TITLE -->
+        <div class="slide active" id="slide-1">
+            <div class="terminal-header">
+                <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+            </div>
+            <div class="slide-content">
+                <div class="command-prompt">anuj@arch:~$ ./EdgeGuard --deploy</div>
+                <h1>EdgeGuard</h1>
+                <h2>Cost-Optimized Hybrid AI Router</h2>
+                <br>
+                <p><span class="keyword">System</span>: <span class="string">"AMD Developer Hackathon: ACT II | Track 1"</span></p>
+                <p><span class="keyword">User</span>: <span class="variable">Anuj</span></p>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: PROBLEM -->
+        <div class="slide" id="slide-2">
+            <div class="terminal-header">
+                <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+            </div>
+            <div class="slide-content">
+                <span class="comment"># THE PROBLEM: Inefficient Cloud Routing</span>
+                <h2>The Latency & Cost Trap</h2>
+                <ul>
+                    <li><span class="error">[ERROR_01] Wasted Compute:</span> Sending simple summarization queries to massive 70B+ cloud models burns API credits unnecessarily.</li>
+                    <li><span class="error">[ERROR_02] Redundant Processing:</span> Recalculating identical prompts drains tokens and wastes time.</li>
+                    <li><span class="variable">[OBJECTIVE]</span> Build a zero-trust edge interceptor that keeps simple tasks local and only pays for cloud compute when strictly necessary.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: SOLUTION -->
+        <div class="slide" id="slide-3">
+            <div class="terminal-header">
+                <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+            </div>
+            <div class="slide-content">
+                <span class="comment"># THE SOLUTION: Hybrid Edge-to-Cloud Pipeline</span>
+                <h2>Orchestration Architecture</h2>
+                <ul>
+                    <li><span class="keyword">[STEP 1]</span> <span class="variable">Dynamic Intent Classifier:</span> Local Llama 3 parses prompts and tags them (<span class="string">'CODE', 'MATH', 'SUMMARY', 'GENERAL'</span>).</li>
+                    <li><span class="keyword">[STEP 2]</span> <span class="variable">Edge Execution (Zero-Cost):</span> SUMMARY & GENERAL tasks execute on local hardware, saving 100% of API tokens.</li>
+                    <li><span class="keyword">[STEP 3]</span> <span class="variable">Remote Escalation:</span> CODE & MATH tasks automatically bypass the edge to hit the Fireworks AI Llama-3.3-70B endpoint.</li>
+                    <li><span class="keyword">[STEP 4]</span> <span class="variable">Local Hash Caching:</span> Exact prompt matches pull from local memory instantly.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: TELEMETRY -->
+        <div class="slide" id="slide-4">
+            <div class="terminal-header">
+                <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+            </div>
+            <div class="slide-content">
+                <span class="comment"># METRICS_ANALYSIS: telemetry.csv</span>
+                <h2>Hard Proof & Telemetry</h2>
+                <ul>
+                    <li><span class="comment">[+] CACHE_HIT SUCCESS:</span> Duplicate queries execute in 0.01s, saving up to 88 tokens per query.</li>
+                    <li><span class="comment">[+] EDGE_GENERATION:</span> Simple intents execute locally, banking raw token savings.</li>
+                    <li><span class="error">[!] ESCALATION_TRIGGERED:</span> Classifier correctly identifies complex tasks and utilizes the AMD/Fireworks cloud API.</li>
+                </ul>
+                <div class="telemetry-box">
+                    <span class="keyword">Timestamp,Query Hash,Routing Path,Execution Time (s),Tokens Saved,Status</span><br>
+                    <span class="string">2026-07-07 10:18:05,cfc5e751,LOCAL-EDGE,32.19,14,SUCCESS</span><br>
+                    <span class="string">2026-07-07 10:18:10,8b64179c,LOCAL-EDGE,22.72,88,SUCCESS</span><br>
+                    <span class="variable">2026-07-07 10:21:50,cfc5e751,CACHE,0.01,14,SUCCESS</span><br>
+                    <span class="variable">2026-07-07 10:21:50,8b64179c,CACHE,0.01,88,SUCCESS</span><br>
+                    <span class="error">2026-07-10 12:11:30,4da15400,REMOTE-CODE,21.69,0,SUCCESS</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: TECH STACK -->
+        <div class="slide" id="slide-5">
+            <div class="terminal-header">
+                <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+            </div>
+            <div class="slide-content">
+                <span class="comment"># DEPENDENCIES_LOADED</span>
+                <h2>The Tech Stack</h2>
+                <ul>
+                    <li><span class="variable">Edge Compute:</span> Ollama + Meta Llama 3</li>
+                    <li><span class="variable">Cloud API:</span> Fireworks AI (Llama 3.3 70B Instruct)</li>
+                    <li><span class="variable">Containerization:</span> Docker Desktop</li>
+                    <li><span class="variable">Routing Logic:</span> Python (Concurrent Futures & CSV Telemetry)</li>
+                </ul>
+                <br>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="controls">
+        [Use Left / Right Arrow Keys to Navigate]
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active');
+                if (i === index) {
+                    slide.classList.add('active');
+                }
+            });
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                currentSlide = (currentSlide + 1) % slides.length;
+                showSlide(currentSlide);
+            } else if (e.key === 'ArrowLeft') {
+                currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+                showSlide(currentSlide);
+            }
+        });
+    </script>
+</body>
+</html>
