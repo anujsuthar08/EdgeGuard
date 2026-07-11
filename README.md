@@ -1,2 +1,2 @@
-# EdgeGuard
-EdgeGuard: A cost-optimized, hybrid AI router for intelligent edge-to-cloud workload orchestration
+### Demo Video
+You can watch theEdgeGuard demonstration here: https://drive.google.com/file/d/1LKpvQWZlv4wHdLAtSa32Td_GHyyv8oJR/view?usp=drivesdk
