@@ -179,7 +179,7 @@
                 <ul>
                     <li><span class="error">[ERROR_01] Wasted Compute:</span> Sending simple summarization queries to massive 70B+ cloud models burns API credits unnecessarily.</li>
                     <li><span class="error">[ERROR_02] Redundant Processing:</span> Recalculating identical prompts drains tokens and wastes time.</li>
-                    <li><span class="variable">[OBJECTIVE]</span> Build a zero-trust edge interceptor that keeps simple tasks local and only pays for cloud compute when strictly necessary.</li>
+                    <li><span class="variable">[OBJECTIVE]</span> Build a router that keeps simple tasks local and only pays for cloud compute when strictly necessary.</li>
                 </ul>
             </div>
         </div>
@@ -195,7 +195,7 @@
                 <ul>
                     <li><span class="keyword">[STEP 1]</span> <span class="variable">Dynamic Intent Classifier:</span> Local Llama 3 parses prompts and tags them (<span class="string">'CODE', 'MATH', 'SUMMARY', 'GENERAL'</span>).</li>
                     <li><span class="keyword">[STEP 2]</span> <span class="variable">Edge Execution (Zero-Cost):</span> SUMMARY & GENERAL tasks execute on local hardware, saving 100% of API tokens.</li>
-                    <li><span class="keyword">[STEP 3]</span> <span class="variable">Remote Escalation:</span> CODE & MATH tasks automatically bypass the edge to hit the Fireworks AI Llama-3.3-70B endpoint.</li>
+                    <li><span class="keyword">[STEP 3]</span> <span class="variable">Remote Escalation:</span> CODE & MATH tasks take the cloud path, designed for a 70B model. In this demo the cloud reply is simulated.</li>
                     <li><span class="keyword">[STEP 4]</span> <span class="variable">Local Hash Caching:</span> Exact prompt matches pull from local memory instantly.</li>
                 </ul>
             </div>
@@ -208,11 +208,11 @@
             </div>
             <div class="slide-content">
                 <span class="comment"># METRICS_ANALYSIS: telemetry.csv</span>
-                <h2>Hard Proof & Telemetry</h2>
+                <h2>Telemetry</h2>
                 <ul>
-                    <li><span class="comment">[+] CACHE_HIT SUCCESS:</span> Duplicate queries execute in 0.01s, saving up to 88 tokens per query.</li>
+                    <li><span class="comment">[+] CACHE_HIT SUCCESS:</span> Duplicate queries returned in about 0.01s. The largest saving logged was an estimated 88 tokens.</li>
                     <li><span class="comment">[+] EDGE_GENERATION:</span> Simple intents execute locally, banking raw token savings.</li>
-                    <li><span class="error">[!] ESCALATION_TRIGGERED:</span> Classifier correctly identifies complex tasks and utilizes the AMD/Fireworks cloud API.</li>
+                    <li><span class="error">[!] ESCALATION_TRIGGERED:</span> Classifier sends CODE & MATH prompts to the cloud path (simulated in this demo).</li>
                 </ul>
                 <div class="telemetry-box">
                     <span class="keyword">Timestamp,Query Hash,Routing Path,Execution Time (s),Tokens Saved,Status</span><br>
@@ -235,9 +235,9 @@
                 <h2>The Tech Stack</h2>
                 <ul>
                     <li><span class="variable">Edge Compute:</span> Ollama + Meta Llama 3</li>
-                    <li><span class="variable">Cloud API:</span> Fireworks AI (Llama 3.3 70B Instruct)</li>
-                    <li><span class="variable">Containerization:</span> Docker Desktop</li>
-                    <li><span class="variable">Routing Logic:</span> Python (Concurrent Futures & CSV Telemetry)</li>
+                    <li><span class="variable">Cloud path:</span> simulated (designed for Fireworks AI, Llama 3.3 70B)</li>
+                    <li><span class="variable">Containerization:</span> Docker</li>
+                    <li><span class="variable">Routing Logic:</span> Python (hash cache & CSV telemetry)</li>
                 </ul>
                 <br>
             </div>
